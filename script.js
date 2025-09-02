@@ -333,3 +333,40 @@ form.addEventListener('submit', async e => {
 // ====== CARGA INICIAL ======
 // ============================
 cargarProductos();
+
+// Mostrar el modal al hacer clic en el botón
+document.getElementById('btn-agregar-producto').addEventListener('click', () => {
+  document.getElementById('modal-agregar-producto').style.display = 'flex';
+});
+
+// Cerrar el modal al hacer clic en la X o fuera del modal
+document.getElementById('cerrar-modal-agregar').addEventListener('click', () => {
+  document.getElementById('modal-agregar-producto').style.display = 'none';
+});
+document.getElementById('modal-agregar-producto').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('modal-agregar-producto')) {
+    document.getElementById('modal-agregar-producto').style.display = 'none';
+  }
+});
+
+const hamburguesa = document.getElementById('menu-hamburguesa');
+const menuMovil = document.getElementById('menu-movil');
+
+hamburguesa.addEventListener('click', () => {
+  hamburguesa.classList.toggle('activo');
+  if (hamburguesa.classList.contains('activo')) {
+    menuMovil.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  } else {
+    menuMovil.style.display = 'none';
+    document.body.style.overflow = '';
+  }
+});
+
+menuMovil.addEventListener('click', (e) => {
+  if (e.target.tagName === 'A' || e.target === menuMovil) {
+    menuMovil.style.display = 'none';
+    hamburguesa.classList.remove('activo');
+    document.body.style.overflow = '';
+  }
+});

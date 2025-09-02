@@ -138,24 +138,30 @@ body {
 ------------------------------------------------- */
 .header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 10px 20px;
-  background: #ffffffd2;
-  border-bottom: 1px solid #ddd;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 70px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
   position: fixed;
   top: 0;
   left: 0;
-  right: 0;
   width: 100%;
-  box-sizing: border-box;
   z-index: 1000;
 }
 
-/* Menú centrado */
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #a74b01;
+  margin-right: 24px;
+}
+
 .nav-menu {
   display: flex;
-  gap: 30px;
+  gap: 24px;
+  flex: 1;
 }
 
 .nav-menu a {
@@ -189,17 +195,12 @@ body {
   color: #ff4500;
 }
 
-/* Logo */
-.logo {
-  font-weight: bold;
-  font-size: 30px;
-}
-
 /* Botones de acciones en el header */
 .acciones-header {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 12px;
+  margin-left: auto;
 }
 
 /* Carrito */
@@ -293,8 +294,11 @@ body {
 .productos {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center; /* Centra las cards horizontalmente */
   gap: 20px;
   padding: 20px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .formulario {
@@ -391,4 +395,119 @@ body {
   font-size: 14px;
   color: #aaa;
   margin-top: 20px;
+}
+
+/*                AGREGAR PRODUCTO                  */
+
+#btn-agregar-producto {
+  background: #ffffff;
+  color: #000000;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-weight: bold;
+
+  cursor: pointer;
+  text-decoration: none;
+  margin-left: 10px;
+  transition: background 0.3s, box-shadow 0.3s;
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.2);
+}
+
+#btn-agregar-producto:hover {
+  background: #0b7dda;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(33, 150, 243, 0.3);
+}
+
+/* ====== HAMBURGUESA Y MENÚ MÓVIL ====== */
+.hamburguesa {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1100;
+  margin-right: 10px;
+}
+
+.hamburguesa span {
+  display: block;
+  width: 30px;
+  height: 4px;
+  margin: 4px 0;
+  background: #000000;
+  border-radius: 2px;
+  transition: 0.4s;
+}
+
+.hamburguesa.activo span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.hamburguesa.activo span:nth-child(2) {
+  opacity: 0;
+}
+.hamburguesa.activo span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+.menu-movil {
+  display: none;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255,255,255,0.97);
+  justify-content: center;
+  align-items: center;
+  z-index: 1099;
+  animation: menuFadeIn 0.5s;
+}
+
+.menu-movil a {
+  font-size: 2rem;
+  margin: 18px 0;
+  color: #ff4500;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.menu-movil a:hover {
+  color: #2196F3;
+}
+
+@keyframes menuFadeIn {
+  from { opacity: 0; transform: scale(0.95);}
+  to { opacity: 1; transform: scale(1);}
+}
+
+/* ====== RESPONSIVE HEADER ====== */
+@media (max-width: 900px) {
+  .logo {
+    display: none;
+  }
+  .nav-menu {
+    display: none;
+  }
+  .hamburguesa {
+    display: flex;
+ 
+  }
+  .acciones-header {
+    gap: 8px;
+  }
+  #btn-agregar-producto, #btn-registro, .carrito-btn {
+    font-size: 12px !important;
+    padding: 6px 10px !important;
+    border-radius: 6px !important;
+  }
+  .carrito-btn {
+    font-size: 18px !important;
+  }
 }

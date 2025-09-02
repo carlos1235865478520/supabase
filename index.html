@@ -16,7 +16,12 @@
   <header class="header">
   <div class="logo">🛍️ CAFE WEB</div>
 
-  <!-- MENÚ DE NAVEGACIÓN -->
+  <button id="menu-hamburguesa" class="hamburguesa" aria-label="Abrir menú">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
   <nav class="nav-menu">
     <a href="#">Home</a>
     <a href="#productos">Productos</a>
@@ -24,12 +29,19 @@
   </nav>
 
   <div class="acciones-header">
-    <div id="carrito" class="carrito-btn">🛒 Total: <span id="carrito-total">Bs.0.00</span></div>
+    <div id="carrito" class="carrito-btn">🛒<span id="carrito-total">Bs.0.00</span></div>
+    <button id="btn-agregar-producto">Agregar producto</button>
     <button id="btn-registro">Registro</button>
   </div>
 </header>
 
-  <div id="carouselExampleCaptions" class="carousel slide">
+<div id="menu-movil" class="menu-movil">
+  <a href="#">Home</a>
+  <a href="#productos">Productos</a>
+  <a href="#contacto">Contáctanos</a>
+</div>
+
+  <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
     <div class="carousel-indicators">
       <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
       <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
@@ -72,7 +84,8 @@
   <!-- CARRITO LATERAL (generado dinámicamente por JS) -->
   <!-- El sidebar del carrito y el botón de confirmar compra se generan por script.js -->
 
-  <!-- Formulario para agregar productos -->
+  <!-- Elimina o comenta el formulario original -->
+  <!--
   <form id="form-agregar" class="formulario">
     <input type="text" id="nombre" placeholder="Nombre" required>
     <input type="number" id="precioUnidad" placeholder="Precio Unidad" required>
@@ -84,12 +97,30 @@
     <input type="text" id="imagen" placeholder="URL Imagen">
     <button type="submit">Agregar Producto</button>
   </form>
+  -->
 
   <hr>
 
   
   <!-- Contenedor de productos -->
   <section id="productos" class="productos"></section>
+
+  <div id="modal-agregar-producto" class="modal-fondo" style="display:none;">
+  <div class="modal-contenido">
+    <span class="cerrar" id="cerrar-modal-agregar">&times;</span>
+    <form id="form-agregar" class="formulario">
+      <input type="text" id="nombre" placeholder="Nombre" required>
+      <input type="number" id="precioUnidad" placeholder="Precio Unidad" required>
+      <input type="number" id="precio5" placeholder="Precio x5">
+      <input type="number" id="precio10" placeholder="Precio x10">
+      <input type="number" id="precio20" placeholder="Precio x20">
+      <input type="number" id="cantidadCaja" placeholder="Cantidad x Caja">
+      <input type="number" id="stock" placeholder="Stock" required>
+      <input type="text" id="imagen" placeholder="URL Imagen">
+      <button type="submit">Agregar Producto</button>
+    </form>
+  </div>
+</div>
 
   <script src="apisupa.js"></script>
   <script src="script.js"></script>
